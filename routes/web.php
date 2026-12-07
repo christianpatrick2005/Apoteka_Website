@@ -32,8 +32,6 @@ Route::post('/logout', [AuthController::class, 'logout'])->name('logout')->middl
 Route::middleware(['auth'])->group(function () {
     
     Route::put('/pengajuan-izin/{pengajuan}/persetujuan-pengganti', [PengajuanIzinCutiController::class, 'persetujuanPengganti'])->name('pengajuan-izin.persetujuan-pengganti');
-    Route::get('/pengajuan-izin/{pengajuan}/persetujuan', [PengajuanIzinCutiController::class, 'showPersetujuanForm'])->name('pengajuan-izin.show-persetujuan');
-    Route::put('/pengajuan-izin/{pengajuan}/persetujuan', [PengajuanIzinCutiController::class, 'persetujuan'])->name('pengajuan-izin.persetujuan');
 
     // Rute resource pengajuan izin diletakkan di luar grup manajer/pegawai
     Route::resource('pengajuan-izin', PengajuanIzinCutiController::class)->parameters(['pengajuan-izin' => 'pengajuanIzinCuti']);
@@ -45,6 +43,8 @@ Route::middleware(['auth'])->group(function () {
     });
     
     Route::middleware(['manajer'])->group(function () {
+        Route::get('/pengajuan-izin/{pengajuan}/persetujuan', [PengajuanIzinCutiController::class, 'showPersetujuanForm'])->name('pengajuan-izin.show-persetujuan');
+    Route::put('/pengajuan-izin/{pengajuan}/persetujuan', [PengajuanIzinCutiController::class, 'persetujuan'])->name('pengajuan-izin.persetujuan');
         Route::delete('/jadwal/destroy-all/{user_id}', [JadwalPegawaiController::class, 'destroyAll'])->name('jadwal.destroyAll');
         Route::get('/jadwal-pegawai-template/download', [JadwalPegawaiController::class, 'downloadTemplateJadwal'])->name('jadwal-pegawai.template.download');
         Route::resource('pegawai', UserController::class)->parameters(['pegawai' => 'user']);
